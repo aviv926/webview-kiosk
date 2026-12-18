@@ -59,7 +59,8 @@ Controls how the WebView uses its cache when loading pages. Options:
 The User Agent string controls how the web engine identifies itself
 to websites. Some sites may behave differently depending on this value.
 
-Leave blank to use the system default User Agent.
+Leave blank to use the system default User Agent. The app appends its version as
+`WebviewKiosk/<version>` to both the system default and any custom User Agent.
 
 **Android API:** [WebSettings#setUserAgentString(java.lang.String)](https://developer.android.com/reference/android/webkit/WebSettings#setUserAgentString(java.lang.String))
 

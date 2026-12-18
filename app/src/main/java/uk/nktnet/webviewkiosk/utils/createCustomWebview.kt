@@ -52,6 +52,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
+import uk.nktnet.webviewkiosk.BuildConfig
 import uk.nktnet.webviewkiosk.R
 import uk.nktnet.webviewkiosk.blocking.ContentBlockingService
 import uk.nktnet.webviewkiosk.blocking.ServiceWorkerBlocker
@@ -794,9 +795,11 @@ fun createCustomWebview(
                         javaScriptEnabled = userSettings.enableJavaScript
                         domStorageEnabled = userSettings.enableDomStorage
                         cacheMode = userSettings.cacheMode.mode
-                        userAgentString =
+                        val baseUserAgent =
                             userSettings.userAgent.takeIf { it.isNotBlank() }
                                 ?: settings.userAgentString
+                        userAgentString =
+                            "$baseUserAgent WebviewKiosk/${BuildConfig.VERSION_NAME}"
                         layoutAlgorithm = userSettings.layoutAlgorithm.algorithm
                         useWideViewPort = userSettings.useWideViewport
                         loadWithOverviewMode = userSettings.loadWithOverviewMode

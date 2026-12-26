@@ -92,6 +92,13 @@ Leave blank to use the system default User Agent."</string>
     <string name="ui_e_g_100" formatted="false">"e.g. 100"</string>
     <string name="ui_install_client_certificate" formatted="false">"Install client certificate"</string>
     <string name="ui_leave_blank_for_system_default" formatted="false">"(leave blank for system default)"</string>
+    <string name="ui_mtls_capture_force_stop" formatted="false">"Start force-stop capture"</string>
+    <string name="ui_mtls_capture_reboot" formatted="false">"Start reboot capture"</string>
+    <string name="ui_mtls_diagnostics_capture_error">Unable to start mTLS log capture: %1$s</string>
+    <string name="ui_mtls_diagnostics_capture_help">Start the matching capture before each test, then export it afterward. Only mTLS diagnostic messages and capture markers are saved; capture continues across app restarts and device reboots.</string>
+    <string name="ui_mtls_diagnostics_capture_started" formatted="false">"mTLS log capture started."</string>
+    <string name="ui_mtls_diagnostics_export_error">Unable to export mTLS diagnostic log: %1$s</string>
+    <string name="ui_mtls_diagnostics_exported" formatted="false">"mTLS diagnostic log exported."</string>
     <string name="ui_mutual_tls_host_placeholder" translatable="false" formatted="false">"secure.example.com\napi.example.com:8443\nmanaged.example.com=work-client-cert"</string>
     <string name="ui_pdf_rendering_cannot_be_used_until_pdf_js_assets_are_d" formatted="false">"PDF rendering cannot be used until PDF.js assets are downloaded."</string>
     <string name="ui_remembered_client_certificate_storage_unavailable">Remembered client certificate storage is unavailable.</string>

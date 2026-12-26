@@ -14,6 +14,7 @@ import kotlinx.coroutines.runBlocking
 import uk.nktnet.webviewkiosk.R
 import uk.nktnet.webviewkiosk.data.WebviewKioskDatabase
 import uk.nktnet.webviewkiosk.managers.ToastManager
+import uk.nktnet.webviewkiosk.utils.webview.MutualTlsDiagnosticCapture
 
 /**
  * Ordered, site-specific reads and writes shared by WebView and the PDF TLS worker.
@@ -24,8 +25,9 @@ internal class MutualTlsAliasRepository(
     private val worker: Executor,
     private val reportError: () -> Unit,
 ) {
+    private val appContext = context.applicationContext
     private val prefs by lazy {
-        context.getSharedPreferences("system_settings", Context.MODE_PRIVATE)
+        appContext.getSharedPreferences("system_settings", Context.MODE_PRIVATE)
     }
     private val storage by lazy {
         MutualTlsAliasStorage(databaseFactory()).apply {
@@ -75,7 +77,9 @@ internal class MutualTlsAliasRepository(
                 } catch (error: Exception) {
                     failed = true
                     // Decoder errors may include certificate aliases and hostnames.
-                    Log.e(
+                    MutualTlsDiagnosticCapture.log(
+                        appContext,
+                        Log.ERROR,
                         "MutualTlsAliasRepo",
                         "Certificate alias storage failed (${error.javaClass.simpleName})",
                     )

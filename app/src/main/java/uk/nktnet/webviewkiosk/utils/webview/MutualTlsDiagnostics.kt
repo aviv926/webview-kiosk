@@ -17,8 +17,10 @@ import java.util.concurrent.atomic.AtomicInteger
  */
 internal class MutualTlsDiagnostics {
     private val requestId = nextRequestId.incrementAndGet()
+    @Volatile private var context: Context? = null
 
     fun start(context: Context, pdf: Boolean) {
+        this.context = context.applicationContext
         val keyguard = runCatching {
             context.getSystemService(Context.KEYGUARD_SERVICE) as? KeyguardManager
         }
@@ -47,7 +49,7 @@ internal class MutualTlsDiagnostics {
     }
 
     fun info(message: String) {
-        Log.i(TAG, prefix() + message)
+        write(Log.INFO, prefix() + message)
     }
 
     fun failure(operation: String, error: Throwable) {
@@ -92,7 +94,19 @@ internal class MutualTlsDiagnostics {
                             .orEmpty()
                     it.javaClass.name + hint + origin
                 }
-        Log.w(TAG, prefix() + "$operation failed causes=$causes")
+        write(Log.WARN, prefix() + "$operation failed causes=$causes")
+    }
+
+    private fun write(priority: Int, message: String) {
+        val appContext = context
+        if (appContext == null) {
+            when (priority) {
+                Log.WARN -> Log.w(TAG, message)
+                else -> Log.i(TAG, message)
+            }
+        } else {
+            MutualTlsDiagnosticCapture.log(appContext, priority, TAG, message)
+        }
     }
 
     private fun prefix() =

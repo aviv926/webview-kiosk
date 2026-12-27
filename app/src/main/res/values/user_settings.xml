@@ -116,6 +116,9 @@
 
     <string name="web_lifecycle_reset_on_launch_title">Reset on Launch</string>
 
+    <string name="web_lifecycle_initial_load_delay_seconds_title">Delay Website Load on Launch (seconds)</string>
+    <string name="web_lifecycle_initial_load_delay_seconds_description">Seconds to wait before loading the first website when the app starts, including as the Android Home launcher. Set to 0 to disable.</string>
+
     <string name="web_lifecycle_reset_on_inactivity_seconds_title">Reset on Inactivity (seconds)</string>
     <string name="web_lifecycle_reset_on_inactivity_seconds_description">Seconds of inactivity before resetting to the home URL. Set to 0 to disable.</string>
 

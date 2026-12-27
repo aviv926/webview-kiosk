@@ -110,6 +110,11 @@ import uk.nktnet.webviewkiosk.utils.webview.NfcBridgeManager
 import uk.nktnet.webviewkiosk.utils.webview.NfcForegroundDispatch
 import uk.nktnet.webviewkiosk.utils.webview.WebViewStartup
 
+internal data class WebViewStart(
+    val url: String?,
+    val delaySeconds: Int,
+)
+
 open class MainActivity : AppCompatActivity() {
     private lateinit var navController: NavHostController
     private var uploadingFileUri by mutableStateOf<Uri?>(null)
@@ -656,25 +661,33 @@ open class MainActivity : AppCompatActivity() {
     internal fun openClientCertificatePicker() =
         clientCertificateInstaller.openPicker()
 
-    internal fun consumeWebViewStartUrl(): String? {
+    internal fun consumeWebViewStart(): WebViewStart {
         val resetOnLaunch = pendingWebViewLaunch && userSettings.resetOnLaunch
+        val shouldDelayInitialLoad = pendingWebViewLaunch
         pendingWebViewLaunch = false
         val goHome = pendingHomeNavigation && userSettings.allowGoHome
         pendingHomeNavigation = false
         val intentUrl = systemSettings.intentUrl
-        if (intentUrl.isNotEmpty()) {
-            systemSettings.intentUrl = ""
-            return intentUrl
-        }
-        if (resetOnLaunch || (goHome && userSettings.clearHistoryOnHome)) {
-            // Compose waits for Room before mounting the replacement WebView.
-            systemSettings.history.enqueueClearAll()
-        }
-        return if (goHome || resetOnLaunch) {
-            userSettings.homeUrl
-        } else {
-            null
-        }
+        val url =
+            if (intentUrl.isNotEmpty()) {
+                systemSettings.intentUrl = ""
+                intentUrl
+            } else {
+                if (resetOnLaunch || (goHome && userSettings.clearHistoryOnHome)) {
+                    // Compose waits for Room before mounting the replacement WebView.
+                    systemSettings.history.enqueueClearAll()
+                }
+                if (goHome || resetOnLaunch) userSettings.homeUrl else null
+            }
+        return WebViewStart(
+            url = url,
+            delaySeconds =
+                if (shouldDelayInitialLoad || goHome) {
+                    userSettings.initialLoadDelaySeconds
+                } else {
+                    0
+                },
+        )
     }
 
     private fun canHandleMqttMessages(): Boolean =

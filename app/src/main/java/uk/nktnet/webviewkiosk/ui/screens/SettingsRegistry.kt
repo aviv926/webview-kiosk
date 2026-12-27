@@ -484,6 +484,11 @@ internal val settingsPages: List<SettingsPage> = buildList {
                         R.string.setting_info_reset_on_launch,
                     ),
                     SettingDefinition(
+                        R.string.web_lifecycle_initial_load_delay_seconds_title,
+                        UserSettingsKeys.WebLifecycle.INITIAL_LOAD_DELAY_SECONDS,
+                        R.string.setting_info_initial_load_delay_seconds,
+                    ),
+                    SettingDefinition(
                         R.string.web_lifecycle_reset_on_inactivity_seconds_title,
                         UserSettingsKeys.WebLifecycle.RESET_ON_INACTIVITY_SECONDS,
                         R.string.setting_info_reset_on_inactivity_seconds,

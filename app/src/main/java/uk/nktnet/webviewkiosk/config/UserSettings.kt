@@ -447,6 +447,15 @@ class UserSettings(val context: Context) {
             UserSettingsKeys.WebLifecycle.RESET_ON_LAUNCH,
             false,
         )
+    var initialLoadDelaySeconds by
+        intPref(
+            getRestrictions,
+            prefs,
+            UserSettingsKeys.WebLifecycle.INITIAL_LOAD_DELAY_SECONDS,
+            0,
+            min = 0,
+            max = Constants.MAX_INT_SETTING,
+        )
     var resetOnInactivitySeconds by
         intPref(
             getRestrictions,
@@ -1427,6 +1436,10 @@ class UserSettings(val context: Context) {
                 put(UserSettingsKeys.WebLifecycle.LOCK_ON_LAUNCH, lockOnLaunch)
                 put(UserSettingsKeys.WebLifecycle.RESET_ON_LAUNCH, resetOnLaunch)
                 put(
+                    UserSettingsKeys.WebLifecycle.INITIAL_LOAD_DELAY_SECONDS,
+                    initialLoadDelaySeconds,
+                )
+                put(
                     UserSettingsKeys.WebLifecycle.RESET_ON_INACTIVITY_SECONDS,
                     resetOnInactivitySeconds,
                 )
@@ -2104,6 +2117,11 @@ class UserSettings(val context: Context) {
                 json.optBoolean(
                     UserSettingsKeys.WebLifecycle.RESET_ON_LAUNCH,
                     resetOnLaunch,
+                )
+            initialLoadDelaySeconds =
+                json.optInt(
+                    UserSettingsKeys.WebLifecycle.INITIAL_LOAD_DELAY_SECONDS,
+                    initialLoadDelaySeconds,
                 )
             resetOnInactivitySeconds =
                 json.optInt(

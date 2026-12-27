@@ -336,6 +336,12 @@
         android:description="@string/setting_info_reset_on_launch"
     />
     <restriction
+        android:key="web_lifecycle.initial_load_delay_seconds"
+        android:restrictionType="integer"
+        android:title="@string/web_lifecycle_initial_load_delay_seconds_title"
+        android:description="@string/web_lifecycle_initial_load_delay_seconds_description"
+    />
+    <restriction
         android:key="web_lifecycle.reset_on_inactivity_seconds"
         android:restrictionType="integer"
         android:title="@string/web_lifecycle_reset_on_inactivity_seconds_title"

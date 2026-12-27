@@ -240,6 +240,9 @@ fun WebviewScreen(navController: NavController) {
     var suggestions by remember { mutableStateOf(listOf<String>()) }
     var webViewRecreationKey by remember { mutableIntStateOf(0) }
     var pendingResetHomeUrl by remember { mutableStateOf<String?>(null) }
+    var initialPageToLoad by remember(webViewRecreationKey) {
+        mutableStateOf<Pair<String, Int>?>(null)
+    }
     var clearHistoryAfterReset by remember { mutableStateOf(false) }
     val creationKey = webViewRecreationKey
     var lastErrorUrl by remember(creationKey) { mutableStateOf("") }
@@ -600,6 +603,17 @@ fun WebviewScreen(navController: NavController) {
         webView.loadUrl(url)
     }
 
+    LaunchedEffect(initialPageToLoad) {
+        val (url, delaySeconds) = initialPageToLoad ?: return@LaunchedEffect
+        if (delaySeconds > 0) {
+            delay(delaySeconds * 1000L)
+        }
+        if (isCurrentWebView() && webView.url.isNullOrEmpty()) {
+            customLoadUrl(url)
+        }
+        initialPageToLoad = null
+    }
+
     fun refreshPage() {
         WebViewNavigation.refresh(
             { url -> customLoadUrl(url, preservePdfSignIn = true) },
@@ -767,14 +781,21 @@ fun WebviewScreen(navController: NavController) {
             key(webView) {
                 AndroidView(
                     factory = { ctx ->
+                        val webViewStart =
+                            (activity as? MainActivity)?.consumeWebViewStart()
                         val initialUrl =
-                            pendingResetHomeUrl
-                                ?: (activity as? MainActivity)
-                                    ?.consumeWebViewStartUrl()
-                                ?: lastVisitedUrl
+                            pendingResetHomeUrl ?: webViewStart?.url ?: lastVisitedUrl
+                        val initialLoadDelaySeconds =
+                            webViewStart?.delaySeconds ?: 0
                         pendingResetHomeUrl = null
 
                         urlBarText = urlBarText.copy(text = initialUrl)
+                        if (initialLoadDelaySeconds > 0) {
+                            initialPageToLoad =
+                                initialUrl to initialLoadDelaySeconds
+                        } else {
+                            customLoadUrl(initialUrl)
+                        }
 
                         WebviewAwareSwipeRefreshLayout(ctx, webView).apply {
                             isEnabled =
@@ -783,11 +804,7 @@ fun WebviewScreen(navController: NavController) {
                             setOnRefreshListener {
                                 refreshPage()
                             }
-                            addView(
-                                webView.apply {
-                                    customLoadUrl(initialUrl)
-                                },
-                            )
+                            addView(webView)
                         }
                     },
                     modifier = Modifier.fillMaxSize(),

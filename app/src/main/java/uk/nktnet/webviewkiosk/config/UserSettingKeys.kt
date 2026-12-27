@@ -75,6 +75,8 @@ object UserSettingsKeys {
     object WebLifecycle {
         const val LOCK_ON_LAUNCH = "web_lifecycle.lock_on_launch"
         const val RESET_ON_LAUNCH = "web_lifecycle.reset_on_launch"
+        const val INITIAL_LOAD_DELAY_SECONDS =
+            "web_lifecycle.initial_load_delay_seconds"
         const val RESET_ON_INACTIVITY_SECONDS =
             "web_lifecycle.reset_on_inactivity_seconds"
         const val RESET_ACTIONS = "web_lifecycle.reset_actions"

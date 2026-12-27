@@ -604,7 +604,9 @@ fun WebviewScreen(navController: NavController) {
     }
 
     LaunchedEffect(initialPageToLoad) {
-        val (url, delaySeconds) = initialPageToLoad ?: return@LaunchedEffect
+        val pageLoad = initialPageToLoad ?: return@LaunchedEffect
+        val url = pageLoad.first
+        val delaySeconds = pageLoad.second
         if (delaySeconds > 0) {
             delay(delaySeconds * 1000L)
         }
